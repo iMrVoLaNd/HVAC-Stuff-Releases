@@ -117,5 +117,10 @@
     rv.querySelectorAll(".rv-group").forEach(function (g) { g.style.minWidth = ""; g.style.justifyContent = "center"; g.style.minWidth = (g.querySelector(".ttl").scrollWidth + 24) + "px"; });
   }
   H.onLang(function () { fit(); if (S.has(cmd)) show(cmd); else stat.textContent = t("rb.s0"); });
-  window.addEventListener("load", fit);
+  /* лента шире страницы: прокручиваем её к панели плагина этой страницы */
+  function reveal() {
+    var first = mount.dataset.start && rv.querySelector('[data-cmd="' + mount.dataset.start + '"]'), bar = rv.querySelector(".rv-ribbon");
+    if (first) bar.scrollLeft = first.closest(".rv-group").offsetLeft - 8;
+  }
+  window.addEventListener("load", function () { fit(); reveal(); });
 })();

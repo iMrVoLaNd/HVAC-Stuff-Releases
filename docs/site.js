@@ -10,12 +10,13 @@
   var T = {
     uk: {
       "nav.plugins": "Плагіни", "nav.all": "Усі плагіни", "nav.install": "Встановлення", "nav.manuals": "Посібники", "nav.faq": "Питання", "nav.releases": "GitHub Releases", "nav.parsing": "Розбір імен", "nav.menu": "Меню", "nav.home": "HVAC Stuff — головна",
-      "qfc.name": "З’єднати гнучким повітропроводом", "ft.name": "Замінити ділянку на гнучкий повітропровід", "ap.name": "Умовний повітророзподільник", "dist.name": "Розподіл", "mep.name": "Позначення систем",
+      "qfc.name": "З’єднати гнучким повітропроводом", "ft.name": "Замінити ділянку на гнучкий повітропровід", "ap.name": "Умовний повітророзподільник", "dist.name": "Розподіл", "mep.name": "Позначення систем", "col.name": "Кольори систем",
       "ap.p": "Умовний повітророзподільник на вільному кінці повітропроводу: вид (припливний, витяжний, викидний, повітрозабірний) підбирається за мережею, витрату можна ввести або взяти з елемента.",
       "qfc.p": "Гнучкий повітропровід між двома конекторами за два кліки.",
       "ft.p": "Кінець жорсткого повітропроводу біля елемента стає гнучким потрібної довжини.",
       "dist.p": "Рівномірно розставляє виділені елементи між двома межами: рівні проміжки або рівні кроки між осями.",
       "mep.p": "Заповнює назву системи та ключ сортування в параметрах повітропроводів, труб і обладнання за правилами типу системи.",
+      "col.p": "Стандартні типи систем, фільтри виду, що фарбують системи, кольорові легенди та вікно кольорів.",
       "th.label": "Тема сайту", "th.auto": "Тема: як у системи", "th.light": "Світла тема", "th.dark": "Темна тема",
       "hero.download": "Завантажити", "hero.version": "Версія", "hero.free": "Безкоштовно", "man.pdf": "Посібник (PDF):", "man.soon": "Посібник готується — скоро з’явиться",
       "plug.more": "Докладніше →", "plug.since": "З версії", "plug.new": "Новий",
@@ -23,12 +24,13 @@
     },
     en: {
       "nav.plugins": "Plugins", "nav.all": "All plugins", "nav.install": "Install", "nav.manuals": "Manuals", "nav.faq": "FAQ", "nav.releases": "GitHub Releases", "nav.parsing": "Name parsing", "nav.menu": "Menu", "nav.home": "HVAC Stuff — home",
-      "qfc.name": "Connect with Flex Duct", "ft.name": "Replace Section with Flex Duct", "ap.name": "Conditional Air Terminal", "dist.name": "Distribute", "mep.name": "System Marks",
+      "qfc.name": "Connect with Flex Duct", "ft.name": "Replace Section with Flex Duct", "ap.name": "Conditional Air Terminal", "dist.name": "Distribute", "mep.name": "System Marks", "col.name": "System Colors",
       "ap.p": "A placeholder air terminal on a free duct end: the kind (supply, extract, exhaust, intake) follows the network, and the airflow is typed or taken from an element.",
       "qfc.p": "A flex duct between two duct connectors in two clicks.",
       "ft.p": "The end of a rigid duct at an element becomes a flex duct of the length you need.",
       "dist.p": "Spreads the selected elements evenly between two borders: equal gaps or equal steps between centers.",
       "mep.p": "Fills the system name and the sort key in the parameters of ducts, pipes and equipment by the rules of the system type.",
+      "col.p": "Standard system types, view filters that color the systems, color legends, and the colors window.",
       "th.label": "Site theme", "th.auto": "Theme: same as system", "th.light": "Light theme", "th.dark": "Dark theme",
       "hero.download": "Download", "hero.version": "Version", "hero.free": "Free", "man.pdf": "Manual (PDF):", "man.soon": "Manual is being updated — coming soon",
       "plug.more": "Details →", "plug.since": "Since version", "plug.new": "New",
@@ -36,12 +38,13 @@
     },
     ru: {
       "nav.plugins": "Плагины", "nav.all": "Все плагины", "nav.install": "Установка", "nav.manuals": "Руководства", "nav.faq": "Вопросы", "nav.releases": "GitHub Releases", "nav.parsing": "Разбор имён", "nav.menu": "Меню", "nav.home": "HVAC Stuff — главная",
-      "qfc.name": "Соединить гибким воздуховодом", "ft.name": "Заменить участок на гибкий воздуховод", "ap.name": "Условный воздухораспределитель", "dist.name": "Распределение", "mep.name": "Обозначение систем",
+      "qfc.name": "Соединить гибким воздуховодом", "ft.name": "Заменить участок на гибкий воздуховод", "ap.name": "Условный воздухораспределитель", "dist.name": "Распределение", "mep.name": "Обозначение систем", "col.name": "Цвета систем",
       "ap.p": "Условный воздухораспределитель на свободном конце воздуховода: вид (приточный, вытяжной, выбросной, воздухозаборный) подбирается по сети, расход можно ввести или взять с элемента.",
       "qfc.p": "Гибкий воздуховод между двумя коннекторами за два клика.",
       "ft.p": "Конец жёсткого воздуховода у элемента становится гибким нужной длины.",
       "dist.p": "Равномерно расставляет выделенные элементы между двумя границами: равные зазоры или равные шаги между осями.",
       "mep.p": "Заполняет имя системы и ключ сортировки в параметрах воздуховодов, труб и оборудования по правилам типа системы.",
+      "col.p": "Стандартные типы систем, фильтры вида, красящие системы, цветовые легенды и окно цветов.",
       "th.label": "Тема сайта", "th.auto": "Тема: как в системе", "th.light": "Светлая тема", "th.dark": "Тёмная тема",
       "hero.download": "Скачать", "hero.version": "Версия", "hero.free": "Бесплатно", "man.pdf": "Руководство (PDF):", "man.soon": "Руководство обновляется — скоро появится",
       "plug.more": "Подробнее →", "plug.since": "С версии", "plug.new": "Новый",
@@ -64,7 +67,7 @@
   };
 
   /* ---------- шапка и подвал ---------- */
-  var PLUGINS = [["qfc", "quickflexconnect.html", "qfc.name"], ["ft", "flextail.html", "ft.name"], ["ap", "airpoint.html", "ap.name"], ["dist", "distribute.html", "dist.name"], ["mep", "mep-parameter-sync.html", "mep.name"]];
+  var PLUGINS = [["qfc", "quickflexconnect.html", "qfc.name"], ["ft", "flextail.html", "ft.name"], ["ap", "airpoint.html", "ap.name"], ["dist", "distribute.html", "dist.name"], ["mep", "mep-parameter-sync.html", "mep.name"], ["col", "system-colors.html", "col.name"]];
   function buildHeader() {
     var el = document.getElementById("siteNav"); if (!el) return;
     var inPlugins = PLUGINS.some(function (p) { return p[0] === PAGE.key; }) || PAGE.key === "parse";
@@ -207,9 +210,10 @@
   var PLUG = {
     qfc: { href: "quickflexconnect.html", en: "Connect with Flex Duct", since: "1.0.0", icon: "QuickFlexConnect" },
     ft: { href: "flextail.html", en: "Replace Section with Flex Duct", since: "1.0.0", icon: "FlexTail" },
-    ap: { href: "airpoint.html", en: "Conditional Air Terminal", since: "1.8.0", badge: true, icon: "AirPoint" },
+    ap: { href: "airpoint.html", en: "Conditional Air Terminal", since: "1.8.0", icon: "AirPoint" },
     dist: { href: "distribute.html", en: "Distribute", since: "1.3.0", icon: "DistributeHGaps" },
-    mep: { href: "mep-parameter-sync.html", en: "System Marks", since: "1.6.0", icon: "Sync-On" }
+    mep: { href: "mep-parameter-sync.html", en: "System Marks", since: "1.6.0", icon: "Sync-On" },
+    col: { href: "system-colors.html", en: "System Colors", since: "1.9.4", badge: true, icon: "ColorFilters" }
   };
   function plugCards() {
     document.querySelectorAll("[data-plugs]").forEach(function (box) {

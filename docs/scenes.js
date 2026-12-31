@@ -1,6 +1,6 @@
 /* HVAC Stuff — сцены-анимации команд. Одни и те же сцены играют и на шапках страниц плагинов, и на кнопках ленты Revit:
    HVAC.scenes.play(host, "qfc", onStatus) — один раз; HVAC.scenes.mount(host, "qfc") — по кругу, пока блок виден.
-   Сцены: qfc, ft, dhg, dhc, dvg, dvc, sm_fill, sm_clear, sm_auto, sm_jrn. Нужен site.js перед этим файлом, стили — в ribbon.css. */
+   Сцены: qfc, ft, dhg, dhc, dvg, dvc, sm_fill, sm_clear, sm_auto, sm_jrn, ap, col_types, col_filters, col_legend, col_std. Нужен site.js перед этим файлом, стили — в ribbon.css. */
 (function () {
   "use strict";
   var H = window.HVAC, t = H.t, uid = 0, SCENES = {};
@@ -531,6 +531,110 @@
     } else {
       c.total = 700 + 5300 + 2000;
     }
+  };
+
+  /* ---------- System Colors: типы систем, фильтры, легенда, цвета ---------- */
+  H.addStrings({
+    uk: {
+      "sc.col.types": "Типи систем", "sc.col.ok": "✓ збігається", "sc.col.create": "створити", "sc.col.remap": "перевести на ADSK_02_В_Витяжка", "sc.col.del": "видалити", "sc.col.apply": "Застосувати", "sc.col.was": "було порожнє",
+      "sc.col.t1": "Типи проєкту порівнюються зі стандартним списком", "sc.col.t2": "Відсутні типи створюються, чужі переводяться або видаляються", "sc.col.t3": "Готово: типи в порядку, один Ctrl+Z повертає все",
+      "sc.col.f1": "Системи на плані поки сірі", "sc.col.f2": "Фільтри створюються й фарбують кожну систему", "sc.col.f3": "Готово: фільтри на виді. Кут дросель-клапана видно крізь колір", "sc.col.damper": "Дросель-клапан",
+      "sc.col.leg": "Легенда систем", "sc.col.l1": "Легенда складається з систем моделі", "sc.col.l2": "Готово: легенду можна поставити на аркуш",
+      "sc.col.d.p1": "Припливна вентиляція", "sc.col.d.v1": "Витяжна вентиляція", "sc.col.d.pv": "Припливно-витяжна установка", "sc.col.d.k": "Кондиціонування",
+      "sc.col.pal": "Кольори та оформлення", "sc.col.c1": "Вибирають тон лише з палітри стилю", "sc.col.c2": "Колір системи П1 змінено в усіх фільтрах"
+    },
+    en: {
+      "sc.col.types": "System Types", "sc.col.ok": "✓ matches", "sc.col.create": "create", "sc.col.remap": "move to ADSK_02_В_Витяжка", "sc.col.del": "delete", "sc.col.apply": "Apply", "sc.col.was": "it was empty",
+      "sc.col.t1": "The types of the project are compared with the standard list", "sc.col.t2": "Missing types are created, foreign ones are moved or deleted", "sc.col.t3": "Done: the types are in order, one Ctrl+Z brings everything back",
+      "sc.col.f1": "The systems in the plan are still grey", "sc.col.f2": "The filters are created and color each system", "sc.col.f3": "Done: the filters are on the view. The damper angle shows through the color", "sc.col.damper": "Balancing damper",
+      "sc.col.leg": "System Legend", "sc.col.l1": "The legend is made of the systems of the model", "sc.col.l2": "Done: the legend can go on a sheet",
+      "sc.col.d.p1": "Supply ventilation", "sc.col.d.v1": "Exhaust ventilation", "sc.col.d.pv": "Air handling unit, supply and exhaust", "sc.col.d.k": "Air conditioning",
+      "sc.col.pal": "Colors and Graphics", "sc.col.c1": "The tone is picked from the style palette only", "sc.col.c2": "The color of system П1 changed in all the filters"
+    },
+    ru: {
+      "sc.col.types": "Типы систем", "sc.col.ok": "✓ совпадает", "sc.col.create": "создать", "sc.col.remap": "перевести на ADSK_02_В_Витяжка", "sc.col.del": "удалить", "sc.col.apply": "Применить", "sc.col.was": "был пустой",
+      "sc.col.t1": "Типы проекта сравниваются со стандартным списком", "sc.col.t2": "Недостающие типы создаются, чужие переводятся или удаляются", "sc.col.t3": "Готово: типы в порядке, один Ctrl+Z возвращает всё",
+      "sc.col.f1": "Системы на плане пока серые", "sc.col.f2": "Фильтры создаются и красят каждую систему", "sc.col.f3": "Готово: фильтры на виде. Угол дроссель-клапана виден сквозь цвет", "sc.col.damper": "Дроссель-клапан",
+      "sc.col.leg": "Легенда систем", "sc.col.l1": "Легенда складывается из систем модели", "sc.col.l2": "Готово: легенду можно поставить на лист",
+      "sc.col.d.p1": "Приточная вентиляция", "sc.col.d.v1": "Вытяжная вентиляция", "sc.col.d.pv": "Приточно-вытяжная установка", "sc.col.d.k": "Кондиционирование",
+      "sc.col.pal": "Цвета и оформление", "sc.col.c1": "Тон берут только из палитры стиля", "sc.col.c2": "Цвет системы П1 изменён во всех фильтрах"
+    }
+  });
+  var COL = { p1: "#EE752F", v1: "#2C9FDD", pv: "#E54D43", k: "#59B173" };
+
+  SCENES.col_types = function (c) {
+    var rows = [["ADSK_01_П_Приплив", "sc.col.ok", "ok"], ["ADSK_02_В_Витяжка", "sc.col.create", "new"], ["ADSK_05_К_Подача_ПК", "sc.col.create", "new"], ["Витяжка_стара", "sc.col.remap", "move"], ["Exhaust_2", "sc.col.del", "del"]];
+    var s = '<rect x="90" y="24" width="620" height="292" rx="14" class="sc-win"/><path d="M90 38a14 14 0 0 1 14-14H696a14 14 0 0 1 14 14V62H90Z" fill="#DDEEFA"/><rect x="90" y="62" width="620" height="3" fill="#F5A623"/><text x="108" y="49" font-size="15" font-weight="700" fill="#0D1830">' + t("sc.col.types") + "</text>";
+    rows.forEach(function (r, i) {
+      var y = 80 + i * 38;
+      s += '<g class="tr' + i + '"><rect x="104" y="' + y + '" width="592" height="32" rx="8" class="sc-card"/><text x="118" y="' + (y + 21) + '" class="sc-mono" font-size="13">' + r[0] + '</text>' +
+        '<text x="682" y="' + (y + 21) + '" text-anchor="end" class="sc-t st" font-size="13" font-weight="600" opacity="0">' + t(r[1]) + "</text></g>";
+    });
+    s += '<rect class="ap" x="576" y="278" width="120" height="28" rx="8" fill="#F5A623"/><text x="636" y="297" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4A2F00">' + t("sc.col.apply") + "</text>" + CUR;
+    c.draw(s);
+    var sts = c.host.querySelectorAll(".st");
+    c.status("sc.col.t1"); c.go(".cur", 300, 330);
+    [0, 1, 2, 3, 4].forEach(function (k) { c.at(700 + k * 350, function () { sts[k].setAttribute("opacity", 1); }); });
+    c.at(3000, function () { c.status("sc.col.t2"); c.go(".cur", 636, 292); });
+    c.at(3900, function () { c.press(); });
+    c.at(4300, function () {
+      rows.forEach(function (r, i) {
+        if (r[2] === "new") { sts[i].textContent = t("sc.col.ok"); }
+        if (r[2] === "move" || r[2] === "del") { c.q(".tr" + i).style.transition = "opacity .6s"; c.q(".tr" + i).style.opacity = 0.15; }
+      });
+      c.q(".cur").style.opacity = 0; c.status("sc.col.t3");
+    });
+    c.total = 8000;
+  };
+
+  function colPlan(extra) {
+    var run = function (cls, y, color) {
+      return '<g class="run ' + cls + '"><rect class="bg" x="60" y="' + y + '" width="640" height="44" fill="#aab4c0" stroke="#4b5563" stroke-width="1.6" style="transition:fill .7s"/>' +
+        '<path d="M60 ' + (y + 22) + 'H700" stroke="#4b5563" stroke-width="1" stroke-dasharray="14 5 3 5" fill="none"/></g>';
+    };
+    return run("p1", 60, COL.p1) + run("v1", 150, COL.v1) + run("pv", 240, COL.pv) +
+      '<g stroke="#1d232b" stroke-width="2.4" fill="none"><rect x="330" y="150" width="34" height="44" fill="#fff" fill-opacity=".0"/><path d="M332 192L362 152"/><circle cx="347" cy="172" r="3" fill="#1d232b"/></g>' +
+      '<g class="tags">' + [["П1", 76], ["В1", 166], ["ПВ1", 256]].map(function (x) { return '<rect x="714" y="' + x[1] + '" width="62" height="26" rx="6" class="sc-chip"/><text x="745" y="' + (x[1] + 18) + '" text-anchor="middle" class="sc-mono" font-size="14" font-weight="700">' + x[0] + "</text>"; }).join("") + "</g>" +
+      '<text x="347" y="214" text-anchor="middle" class="sc-note" font-size="12.5">' + t("sc.col.damper") + "</text>" + (extra || "");
+  }
+  SCENES.col_filters = function (c) {
+    c.draw(colPlan());
+    var bg = c.host.querySelectorAll(".run .bg");
+    c.status("sc.col.f1");
+    c.at(1400, function () { c.status("sc.col.f2"); });
+    [COL.p1, COL.v1, COL.pv].forEach(function (col, i) { c.at(1900 + i * 900, function () { bg[i].setAttribute("fill", col); bg[i].style.fill = col; }); });
+    c.at(5000, function () { c.status("sc.col.f3"); });
+    c.total = 8500;
+  };
+
+  SCENES.col_legend = function (c) {
+    var rows = [["П1", COL.p1, "sc.col.d.p1"], ["В1", COL.v1, "sc.col.d.v1"], ["ПВ1", COL.pv, "sc.col.d.pv"], ["К1", COL.k, "sc.col.d.k"]], s = '<text x="140" y="52" class="sc-t" font-size="19" font-weight="700">' + t("sc.col.leg") + "</text>";
+    rows.forEach(function (r, i) {
+      var y = 74 + i * 56;
+      s += '<g class="lg" opacity="0"><rect x="140" y="' + y + '" width="96" height="40" rx="3" fill="' + r[1] + '" stroke="#3b4350" stroke-width="1.2"/><text x="256" y="' + (y + 26) + '" class="sc-mono" font-size="17" font-weight="700">' + r[0] + '</text><text x="330" y="' + (y + 26) + '" class="sc-t" font-size="16">' + t(r[2]) + "</text></g>";
+    });
+    c.draw(s);
+    var lg = c.host.querySelectorAll(".lg");
+    c.status("sc.col.l1");
+    [0, 1, 2, 3].forEach(function (k) { c.at(600 + k * 700, function () { lg[k].setAttribute("opacity", 1); }); });
+    c.at(3600, function () { c.status("sc.col.l2"); });
+    c.total = 7000;
+  };
+
+  SCENES.col_std = function (c) {
+    var tones = [["#EE752F", "#F1BD22", "#E54D43", "#A3D039", "#DF4516", "#E26582"], ["#F09319", "#DDCE40", "#D92632", "#B67135", "#E4A97C", "#E7D16E"]], s = '<rect x="30" y="20" width="360" height="200" rx="14" class="sc-win"/><path d="M30 34a14 14 0 0 1 14-14H376a14 14 0 0 1 14 14V56H30Z" fill="#DDEEFA"/><rect x="30" y="56" width="360" height="3" fill="#F5A623"/><text x="46" y="44" font-size="14" font-weight="700" fill="#0D1830">' + t("sc.col.pal") + "</text>";
+    tones.forEach(function (row, j) {
+      row.forEach(function (col, i) { s += '<rect x="' + (50 + i * 54) + '" y="' + (80 + j * 56) + '" width="44" height="44" rx="9" fill="' + col + '"/>'; });
+    });
+    s += '<rect class="sel" x="47" y="77" width="50" height="50" rx="11" fill="none" stroke="#1E3A70" stroke-width="3.5"/>';
+    s += '<g class="run"><rect class="bg" x="420" y="120" width="350" height="56" fill="' + COL.p1 + '" stroke="#4b5563" stroke-width="1.6" style="transition:fill .6s"/><path d="M420 148H770" stroke="#4b5563" stroke-dasharray="14 5 3 5" fill="none"/></g>' +
+      '<text x="420" y="110" class="sc-mono" font-size="16" font-weight="700">П1</text>' + CUR;
+    c.draw(s);
+    c.status("sc.col.c1"); c.go(".cur", 200, 270);
+    c.at(800, function () { c.go(".cur", 72 + 2 * 54, 80 + 56 + 22); });
+    c.at(1800, function () { c.press(); c.q(".sel").setAttribute("x", 47 + 2 * 54); c.q(".sel").setAttribute("y", 77 + 56); var b = c.q(".bg"); b.style.fill = "#D92632"; c.status("sc.col.c2"); });
+    c.at(3400, function () { c.go(".cur", 700, 260); });
+    c.total = 6500;
   };
 
   /* ---------- по кругу, пока блок виден ---------- */

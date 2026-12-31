@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<title>System Colors — HVAC Stuff</title>
+<meta name="description" content="System Colors — a free Revit panel: standard duct and pipe system types, view filters that color the systems, color legends and the colors window.">
+<meta name="theme-color" content="#DDEEFA">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>(function () { try { var t = localStorage.getItem("hvac-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="plugin.css">
+<link rel="stylesheet" href="ribbon.css">
+</head>
+<body>
+<header id="siteNav"></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="pg.eyebrow"></p>
+    <h1 data-i18n-html="pg.title"></h1>
+    <p class="sub" data-i18n="pg.sub"></p>
+    <div class="cta">
+      <a class="btn" href="index.html#install" data-i18n="nav.install"></a>
+      <a class="btn ghost" href="#try" data-i18n="rb.eyebrow"></a>
+    </div>
+    <div class="meta">
+      <span class="chip">Revit 2023–2027</span>
+      <span class="chip"><span data-i18n="hero.version"></span> <b class="verx">1.9.4</b></span>
+      <span class="chip" data-i18n="hero.free"></span>
+      <span class="chip">UA · EN · RU</span>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="what.eyebrow"></p>
+    <h2 data-i18n="what.title"></h2>
+    <p class="lead" data-i18n="what.lead"></p>
+    <div class="cmd">
+      <div>
+        <h3 data-i18n="t.t"></h3>
+        <p data-i18n="t.p" style="color:var(--muted);margin:0"></p>
+        <ul>
+          <li data-i18n="t.l1"></li><li data-i18n="t.l2"></li><li data-i18n="t.l3"></li><li data-i18n="t.l4"></li>
+        </ul>
+        <div class="note" data-i18n="t.warn"></div>
+      </div>
+      <div class="demo-box"><div class="scene-host" data-scene="col_types"></div></div>
+    </div>
+    <div class="cmd">
+      <div>
+        <h3 data-i18n="f.t"></h3>
+        <p data-i18n="f.p" style="color:var(--muted);margin:0"></p>
+        <ul>
+          <li data-i18n="f.l1"></li><li data-i18n="f.l2"></li><li data-i18n="f.l3"></li><li data-i18n="f.l4"></li>
+        </ul>
+      </div>
+      <div class="demo-box"><div class="scene-host" data-scene="col_filters"></div></div>
+    </div>
+    <div class="cmd">
+      <div>
+        <h3 data-i18n="l.t"></h3>
+        <p data-i18n="l.p" style="color:var(--muted);margin:0"></p>
+        <ul>
+          <li data-i18n="l.l1"></li><li data-i18n="l.l2"></li><li data-i18n="l.l3"></li><li data-i18n="l.l4"></li>
+        </ul>
+      </div>
+      <div class="demo-box"><div class="scene-host" data-scene="col_legend"></div></div>
+    </div>
+    <div class="cmd">
+      <div>
+        <h3 data-i18n="c.t"></h3>
+        <p data-i18n="c.p" style="color:var(--muted);margin:0"></p>
+        <ul>
+          <li data-i18n="c.l1"></li><li data-i18n="c.l2"></li><li data-i18n="c.l3"></li>
+        </ul>
+      </div>
+      <div class="demo-box"><div class="scene-host" data-scene="col_std"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="try">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="rb.eyebrow"></p>
+    <h2 data-i18n="rb.title"></h2>
+    <p class="lead" data-i18n="rb.lead"></p>
+    <div id="revit-mount" data-start="col_filters"></div>
+  </div>
+</section>
+
+<section id="before">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="lim.eyebrow"></p>
+    <h2 data-i18n="lim.title"></h2>
+    <div class="grid3">
+      <div class="card"><div class="ico"><svg><use href="#i-chat"/></svg></div><h3 data-i18n="lim1.t"></h3><p data-i18n="lim1.p"></p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-target"/></svg></div><h3 data-i18n="lim2.t"></h3><p data-i18n="lim2.p"></p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-eye"/></svg></div><h3 data-i18n="lim3.t"></h3><p data-i18n="lim3.p"></p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-layers"/></svg></div><h3 data-i18n="lim4.t"></h3><p data-i18n="lim4.p"></p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-globe"/></svg></div><h3 data-i18n="lim5.t"></h3><p data-i18n="lim5.p"></p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-bolt"/></svg></div><h3 data-i18n="lim6.t"></h3><p data-i18n="lim6.p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="setup">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="set.eyebrow"></p>
+    <h2 data-i18n="set.title"></h2>
+    <p class="lead" data-i18n="set.lead"></p>
+    <ol class="steps">
+      <li data-i18n="set.s1"></li><li data-i18n="set.s2"></li><li data-i18n="set.s3"></li><li data-i18n="set.s4"></li>
+    </ol>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="more.eyebrow"></p>
+    <h2 data-i18n="more.title"></h2>
+    <div class="plugs" data-plugs data-exclude="col"></div>
+  </div>
+</section>
+</main>
+
+<footer id="siteFoot"></footer>
+
+<script>
+window.HVAC_PAGE = { key: "col", title: "col.name", T: {
+  "uk": {
+    "pg.eyebrow": "Revit · Панель · Кольори систем",
+    "pg.title": "Системи проєкту — <em>за одним стандартом і в кольорі</em>",
+    "pg.sub": "Чотири кнопки на панелі «Кольори систем»: стандартні типи систем повітропроводів і трубопроводів, фільтри виду, що фарбують системи, кольорові легенди та вікно кольорів. Назви типів і фільтрів — українською, незалежно від мови інтерфейсу.",
+    "what.eyebrow": "Чотири кнопки",
+    "what.title": "Що робить кожна",
+    "what.lead": "Зазвичай порядок такий: типи систем, потім фільтри, потім легенда. Кольори й оформлення можна змінити в будь-який момент.",
+    "t.t": "Типи систем",
+    "t.p": "Звіряє типи систем проєкту зі стандартним списком: 17 типів повітропроводів і 16 типів трубопроводів, ID ідуть по порядку.",
+    "t.l1": "Створює відсутні типи; тип, що стоїть не на своєму місці за ID, створює заново й переводить на нього елементи.",
+    "t.l2": "Типу, якого немає в списку, пропонує найближчий зі списку (того самого класу системи) або видалення порожнього. Кожен рядок можна змінити, є варіант «Залишити як є».",
+    "t.l3": "Налаштовує тип за таблицею: скорочення, колір ліній, коментар, обчислення, символи підйому й опуску, речовину. Таблицю можна відкрити в Excel і змінити.",
+    "t.l4": "Одним кроком скасування (Ctrl+Z) повертається все.",
+    "t.warn": "Увага: команда змінює й видаляє типи систем проєкту, а елементи переводить на інші типи. Перегляньте список у вікні до натискання «Застосувати».",
+    "f.t": "Фільтри кольорів",
+    "f.p": "Створює фільтри виду «<код>_Візуалізація», що фарбують кожну систему у свій колір.",
+    "f.l1": "Лише системи, які є в моделі, або весь стандарт — 193 фільтри.",
+    "f.l2": "Додати на активний вид, створити новий шаблон виду з фільтрами або лише створити фільтри. Наявні фільтри оновлюються.",
+    "f.l3": "Колір системи — на задньому плані: передній лишається без перевизначення, тож видно власну графіку, наприклад кут дросель-клапана.",
+    "f.l4": "«Видалити всі наші фільтри» прибирає лише фільтри цієї панелі.",
+    "l.t": "Легенда",
+    "l.p": "Малює кольорові легенди систем повітропроводів і трубопроводів: плашка кольору, назва системи, опис.",
+    "l.l1": "Рядки за типами (П, В, ВД) або за системами (П1, П2…); мова підписів — на вибір.",
+    "l.l2": "Лише системи з моделі або весь стандарт.",
+    "l.l3": "За бажанням легенда одразу стає на новий аркуш із обраним основним написом і форматом.",
+    "l.l4": "Якщо в проєкті немає жодної легенди, створіть будь-яку порожню (Вид → Легенди): першу з плагіна Revit створити не дає. Без неї легенда малюється на креслярському виді.",
+    "c.t": "Кольори",
+    "c.p": "Кольори систем і оформлення фільтрів в одному вікні.",
+    "c.l1": "Колір беруть лише з палітри стилю, без довільного RGB; у групу можна додати нову систему, її тон догенерується в тому ж стилі.",
+    "c.l2": "Оформлення (заливка заднього й переднього плану, образець, тип, вага й колір лінії) — для всієї групи або окремої системи.",
+    "c.l3": "«Повернути вбудований стандарт» відновлює початкові кольори.",
+    "lim.eyebrow": "Перед запуском",
+    "lim.title": "Обмеження й умови",
+    "lim1.t": "Зміна типів", "lim1.p": "«Типи систем» видаляє й перейменовує типи. Вбудовані типи Revit, які видалити не можна, команда не показує й не чіпає. Для першого запуску зручніше копія проєкту.",
+    "lim2.t": "Параметр ADSK_Система_Имя", "lim2.p": "Фільтри впізнають систему за цим параметром (приточно-витяжні та кондиціонери — ще й за типом системи). Немає параметра або він не прив’язаний до категорій — фільтр не створюється, а причина написана в підсумку.",
+    "lim3.t": "Вид і шаблон", "lim3.p": "На виді без фільтрів (наприклад, у специфікації) додати їх не можна. Якщо фільтрами керує шаблон виду, створіть новий шаблон або лише фільтри.",
+    "lim4.t": "Що не фарбується", "lim4.p": "Елементи без «ADSK_Система_Имя», наприклад узагальнені моделі, а також кабелі всередині обладнання категорії «Обладнання».",
+    "lim5.t": "Українська в стандарті", "lim5.p": "Назви типів, фільтрів і слова в умовах (наприклад, для клапанів за параметром «Модель») написані українською. Інші написання фільтр не знайде.",
+    "lim6.t": "Проєкт, не сімейство", "lim6.p": "Команди працюють у відкритому для редагування проєкті; у сімействі вони вимкнені.",
+    "set.eyebrow": "Встановлення",
+    "set.title": "Як увімкнути",
+    "set.lead": "Панель входить в інсталятор HVAC Stuff і з’являється після оновлення.",
+    "set.s1": "Встановіть або оновіть HVAC Stuff: завантажте .msi на головній сторінці.",
+    "set.s2": "Запустіть Revit: на вкладці «HVAC Stuff» з’явиться панель «Кольори систем».",
+    "set.s3": "Спершу відкрийте «Типи систем» і перегляньте список, потім «Фільтри кольорів» і «Легенда».",
+    "set.s4": "Не потрібна панель? У %AppData%\\HVAC Stuff\\plugins.json вимкніть плагіни SystemTypes, ColorFilters, SystemLegend."
+  },
+  "en": {
+    "pg.eyebrow": "Revit · Panel · System Colors",
+    "pg.title": "Project systems — <em>one standard, in color</em>",
+    "pg.sub": "Four buttons on the System Colors panel: the standard duct and pipe system types, view filters that color the systems, color legends, and the colors window. The names of the types and filters are in Ukrainian whatever the interface language.",
+    "what.eyebrow": "Four buttons",
+    "what.title": "What each one does",
+    "what.lead": "The usual order is system types, then filters, then the legend. Colors and graphics can be changed at any time.",
+    "t.t": "System Types",
+    "t.p": "Checks the system types of the project against the standard list: 17 duct types and 16 pipe types, with their ids in order.",
+    "t.l1": "Creates the missing types; a type out of id order is created again and its elements move to it.",
+    "t.l2": "For a type that is not in the list it offers the closest one from the list (same system classification), or deletion if it is empty. Every row can be changed, including “Keep as it is”.",
+    "t.l3": "Sets up the type from the table: abbreviation, line color, comment, calculation, rise/drop symbols, fluid. The table opens in Excel and can be changed.",
+    "t.l4": "One undo step (Ctrl+Z) brings everything back.",
+    "t.warn": "Warning: the command changes and deletes the system types of the project and moves elements to other types. Check the list in the window before you press Apply.",
+    "f.t": "Color Filters",
+    "f.p": "Creates the view filters “<code>_Візуалізація” that color each system.",
+    "f.l1": "Only the systems of the model, or the whole standard: 193 filters.",
+    "f.l2": "Add them to the active view, create a new view template with them, or only create the filters. Existing filters are updated.",
+    "f.l3": "The system color is in the background: the foreground is not overridden, so the graphics of the family stay visible, such as the angle of a damper.",
+    "f.l4": "“Delete all our filters” removes only the filters of this panel.",
+    "l.t": "Legend",
+    "l.p": "Draws the color legends of the duct and pipe systems: a color swatch, the system name, a description.",
+    "l.l1": "Rows by type (П, В, ВД) or by system (П1, П2…); the language of the labels is your choice.",
+    "l.l2": "Only the systems of the model, or the whole standard.",
+    "l.l3": "If you like, the legend goes straight onto a new sheet with the title block and format you pick.",
+    "l.l4": "If the project has no legend view, create any empty one (View → Legends): Revit does not let an add-in create the first one. Without it the legend is drawn in a drafting view.",
+    "c.t": "Colors",
+    "c.p": "The system colors and the graphics of the filters in one window.",
+    "c.l1": "Colors come only from the style palette, no free RGB; you can add a system to a group and its tone is generated in the same style.",
+    "c.l2": "Graphics (background and foreground fill, pattern, line type, weight and color) for the whole group or one system.",
+    "c.l3": "“Return the built-in standard” restores the original colors.",
+    "lim.eyebrow": "Before you run it",
+    "lim.title": "Limits and conditions",
+    "lim1.t": "Types change", "lim1.p": "System Types deletes and renames types. Built-in Revit types that cannot be deleted are not shown or touched. A copy of the project is the safer first run.",
+    "lim2.t": "The ADSK_Система_Имя parameter", "lim2.p": "Filters recognize a system by this parameter (air handling units and air conditioners also by the system type). If the parameter is missing or not bound to the categories, the filter is not created and the report says why.",
+    "lim3.t": "View and template", "lim3.p": "A view without filters, such as a schedule, cannot take them. If a view template controls the filters, create a new template or only create the filters.",
+    "lim4.t": "What is not colored", "lim4.p": "Elements without “ADSK_Система_Имя”, such as some generic models, and cables inside equipment of the Equipment category.",
+    "lim5.t": "Ukrainian in the standard", "lim5.p": "Type and filter names and the words in the conditions (for example for dampers, by the “Модель” parameter) are Ukrainian. Other spellings are not found by the filter.",
+    "lim6.t": "A project, not a family", "lim6.p": "The commands work in a project that can be edited; in a family they are off.",
+    "set.eyebrow": "Install",
+    "set.title": "How to turn it on",
+    "set.lead": "The panel comes with the HVAC Stuff installer and shows after the update.",
+    "set.s1": "Install or update HVAC Stuff: download the .msi from the home page.",
+    "set.s2": "Start Revit: the System Colors panel appears on the “HVAC Stuff” tab.",
+    "set.s3": "Open System Types first and check the list, then Color Filters and Legend.",
+    "set.s4": "Do not need the panel? In %AppData%\\HVAC Stuff\\plugins.json turn off the SystemTypes, ColorFilters and SystemLegend plugins."
+  },
+  "ru": {
+    "pg.eyebrow": "Revit · Панель · Цвета систем",
+    "pg.title": "Системы проекта — <em>по одному стандарту и в цвете</em>",
+    "pg.sub": "Четыре кнопки на панели «Цвета систем»: стандартные типы систем воздуховодов и трубопроводов, фильтры вида, которые красят системы, цветовые легенды и окно цветов. Названия типов и фильтров — украинские, независимо от языка интерфейса.",
+    "what.eyebrow": "Четыре кнопки",
+    "what.title": "Что делает каждая",
+    "what.lead": "Обычно порядок такой: типы систем, затем фильтры, затем легенда. Цвета и оформление можно поменять в любой момент.",
+    "t.t": "Типы систем",
+    "t.p": "Сверяет типы систем проекта со стандартным списком: 17 типов воздуховодов и 16 типов трубопроводов, ID идут по порядку.",
+    "t.l1": "Создаёт недостающие типы; тип, стоящий не на своём месте по ID, создаётся заново, а элементы переходят на него.",
+    "t.l2": "Типу, которого нет в списке, предлагает самый близкий из списка (того же класса системы) или удаление, если он пуст. Каждую строку можно поменять, есть вариант «Оставить как есть».",
+    "t.l3": "Настраивает тип по таблице: сокращение, цвет линий, комментарий, вычисления, символы подъёма и опуска, вещество. Таблицу можно открыть в Excel и изменить.",
+    "t.l4": "Всё отменяется одним шагом (Ctrl+Z).",
+    "t.warn": "Внимание: команда меняет и удаляет типы систем проекта и переводит элементы на другие типы. Просмотрите список в окне до того, как нажать «Применить».",
+    "f.t": "Фильтры цветов",
+    "f.p": "Создаёт фильтры вида «<код>_Візуалізація», которые красят каждую систему в свой цвет.",
+    "f.l1": "Только системы из модели или весь стандарт — 193 фильтра.",
+    "f.l2": "Добавить на активный вид, создать новый шаблон вида с фильтрами или только создать фильтры. Существующие фильтры обновляются.",
+    "f.l3": "Цвет системы на заднем плане: передний не переопределяется, поэтому видна графика самого семейства, например угол дроссель-клапана.",
+    "f.l4": "«Удалить все наши фильтры» убирает только фильтры этой панели.",
+    "l.t": "Легенда",
+    "l.p": "Рисует цветовые легенды систем воздуховодов и трубопроводов: цветная плашка, название системы, описание.",
+    "l.l1": "Строки по типам (П, В, ВД) или по системам (П1, П2…); язык подписей на выбор.",
+    "l.l2": "Только системы из модели или весь стандарт.",
+    "l.l3": "По желанию легенда сразу ставится на новый лист с выбранной основной надписью и форматом.",
+    "l.l4": "Если в проекте нет ни одной легенды, создайте любую пустую (Вид → Легенды): первую из плагина Revit создать не даёт. Без неё легенда рисуется на чертёжном виде.",
+    "c.t": "Цвета",
+    "c.p": "Цвета систем и оформление фильтров в одном окне.",
+    "c.l1": "Цвет берётся только из палитры стиля, без произвольного RGB; в группу можно добавить систему, её тон догенерируется в том же стиле.",
+    "c.l2": "Оформление (заливка заднего и переднего плана, образец, тип, толщина и цвет линии) — для всей группы или одной системы.",
+    "c.l3": "«Вернуть встроенный стандарт» восстанавливает исходные цвета.",
+    "lim.eyebrow": "Перед запуском",
+    "lim.title": "Ограничения и условия",
+    "lim1.t": "Изменение типов", "lim1.p": "«Типы систем» удаляет и переименовывает типы. Встроенные типы Revit, которые удалить нельзя, команда не показывает и не трогает. Для первого запуска удобнее копия проекта.",
+    "lim2.t": "Параметр ADSK_Система_Имя", "lim2.p": "Фильтры узнают систему по этому параметру (приточно-вытяжные и кондиционеры — ещё и по типу системы). Нет параметра или он не привязан к категориям — фильтр не создаётся, причина написана в итоге.",
+    "lim3.t": "Вид и шаблон", "lim3.p": "На виде без фильтров (например, в спецификации) добавить их нельзя. Если фильтрами управляет шаблон вида, создайте новый шаблон или только фильтры.",
+    "lim4.t": "Что не красится", "lim4.p": "Элементы без «ADSK_Система_Имя», например некоторые обобщённые модели, а также кабели внутри оборудования категории «Оборудование».",
+    "lim5.t": "Украинский в стандарте", "lim5.p": "Названия типов и фильтров и слова в условиях (например, для клапанов по параметру «Модель») написаны по-украински. Другие написания фильтр не найдёт.",
+    "lim6.t": "Проект, а не семейство", "lim6.p": "Команды работают в проекте, открытом для редактирования; в семействе они недоступны.",
+    "set.eyebrow": "Установка",
+    "set.title": "Как включить",
+    "set.lead": "Панель идёт в установщике HVAC Stuff и появляется после обновления.",
+    "set.s1": "Установите или обновите HVAC Stuff: скачайте .msi на главной странице.",
+    "set.s2": "Запустите Revit: на вкладке «HVAC Stuff» появится панель «Цвета систем».",
+    "set.s3": "Сначала откройте «Типы систем» и просмотрите список, затем «Фильтры цветов» и «Легенду».",
+    "set.s4": "Панель не нужна? В %AppData%\\HVAC Stuff\\plugins.json выключите плагины SystemTypes, ColorFilters, SystemLegend."
+  }
+} };
+</script>
+<script src="site.js"></script>
+<script src="ribbon-data.js"></script>
+<script src="scenes.js"></script>
+<script src="plugin.js"></script>
+<script src="ribbon.js"></script>
+</body>
+</html>
