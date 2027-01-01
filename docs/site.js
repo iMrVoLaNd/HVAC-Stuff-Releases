@@ -27,7 +27,7 @@
   var home = document.body.getAttribute("data-page") === "home" ? "" : "index.html";
   var nav = document.getElementById("siteNav");
   nav.className = "nav";
-  nav.innerHTML = '<div class="wrap"><a class="brand" href="index.html">HVAC <i>Stuff</i></a>' +
+  nav.innerHTML = '<div class="wrap"><a class="brand" href="index.html"><img src="img/logo-128.png" alt="" width="36" height="36">HVAC <i>Stuff</i></a>' +
     '<a class="link" href="' + home + '#plugins">' + t("Плагіни", "Plugins", "Плагины") + "</a>" +
     '<a class="link" href="' + home + '#install">' + t("Встановлення", "Install", "Установка") + "</a>" +
     '<a class="link" href="' + home + '#faq">' + t("Питання", "Questions", "Вопросы") + "</a>" +
@@ -40,7 +40,7 @@
     '<a class="btn" href="' + home + '#install">' + t("Завантажити", "Download", "Скачать") + "</a></div>";
 
   document.getElementById("siteFoot").innerHTML = '<div class="wrap">' +
-    "<p>HVAC Stuff © 2027 Maliuhin Volodymyr. " + t("Безкоштовна надбудова для Autodesk Revit.", "A free add-in for Autodesk Revit.", "Бесплатная надстройка для Autodesk Revit.") + "</p>" +
+    '<p><img class="foot-logo" src="img/logo-128.png" alt="" width="44" height="44">HVAC Stuff © 2027 Maliuhin Volodymyr. ' + t("Безкоштовна надбудова Revit для спеціалістів систем опалення, вентиляції та кондиціонування.", "A free Revit add-in for heating, ventilation and air conditioning engineers.", "Бесплатная надстройка Revit для специалистов по отоплению, вентиляции и кондиционированию.") + "</p>" +
     '<p><a href="https://github.com/' + REPO + '/blob/main/LICENSE.md">' + t("Ліцензія", "License", "Лицензия") + "</a> · " +
     '<a href="https://github.com/' + REPO + '/blob/main/THIRD-PARTY-NOTICES.md">' + t("Сторонні компоненти", "Third-party notices", "Сторонние компоненты") + "</a> · " +
     '<a href="https://github.com/' + REPO + '/releases">' + t("Усі релізи", "All releases", "Все релизы") + "</a> · " +
@@ -58,6 +58,13 @@
       b.setAttribute("aria-pressed", name === theme);
     });
   }
+  /* ---------- заголовок вкладки на языке страницы ---------- */
+  listeners.push(function (lang) {
+    var title = document.body.getAttribute("data-title-" + lang);
+    if (title) document.title = title;
+  });
+  listeners[0](root.lang);
+
   each("[data-lang]", function (b) {
     b.addEventListener("click", function () {
       root.lang = b.getAttribute("data-lang");
