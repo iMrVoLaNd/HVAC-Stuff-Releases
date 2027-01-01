@@ -1,146 +1,49 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-palette="graphite">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <title>Distribute — HVAC Stuff</title>
-<meta name="description" content="Distribute — a free Revit plugin that spreads the selected elements evenly between two borders: equal gaps or equal steps between centers.">
-<meta name="theme-color" content="#DDEEFA">
+<meta name="description" content="Виділяєте решітки чи дифузори, вказуєте дві межі — стіни, осі або лінії — і елементи стають рівномірно.">
+<meta name="theme-color" content="#14171C">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<script>(function () { try { var t = localStorage.getItem("hvac-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
+<script>(function () { try { var h = document.documentElement, l = localStorage.getItem('hvac-lang'), p = localStorage.getItem('hvac-theme'); if (p === 'light') p = 'mist'; if (/^(uk|en|ru)$/.test(l)) h.lang = l; if (/^(graphite|night|mist)$/.test(p)) h.setAttribute('data-palette', p); } catch (e) { } })();</script>
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="plugin.css">
-<link rel="stylesheet" href="ribbon.css">
 </head>
-<body>
+<body data-page="dist">
 <header id="siteNav"></header>
-
 <main>
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="pg.eyebrow"></p>
-    <h1 data-i18n-html="pg.title"></h1>
-    <p class="sub" data-i18n="pg.sub"></p>
-    <div class="cta">
-      <a class="btn" href="index.html#install" data-i18n="nav.install"></a>
-      <a class="btn ghost" href="#try" data-i18n="rb.eyebrow"></a>
-    </div>
-    <div class="meta">
-      <span class="chip">Revit 2023–2027</span>
-      <span class="chip"><span data-i18n="hero.version"></span> <b class="verx">1.9.4</b></span>
-      <span class="chip" data-i18n="hero.free"></span>
-      <span class="chip">UA · EN · RU</span>
-    </div>
-  </div>
-</section>
+<div class="hero"><div class="wrap"><div><p class="crumbs"><a href="index.html#plugins"><lx data-l="uk">Плагіни</lx><lx data-l="en">Plugins</lx><lx data-l="ru">Плагины</lx></a> / <img class="ico ico-d" src="img/icons/DistributeHGaps-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/DistributeHGaps-Light.png" alt="" width="18" height="18"> Distribute</p>
+<h1><lx data-l="uk">Рівна розстановка <em>за два кліки</em></lx><lx data-l="en">Even spacing <em>in two clicks</em></lx><lx data-l="ru">Ровная расстановка <em>за два клика</em></lx></h1>
+<p class="lead"><lx data-l="uk">Виділяєте решітки чи дифузори, вказуєте дві межі — стіни, осі або лінії — і елементи стають рівномірно.</lx><lx data-l="en">Select grilles or diffusers, point at two borders (walls, grids or lines), and they are spread evenly between them.</lx><lx data-l="ru">Выделяете решётки или диффузоры, указываете две границы — стены, оси или линии — и элементы встают равномерно.</lx></p>
+<div class="cta"><a class="btn" href="index.html#install"><lx data-l="uk">Завантажити <span class="verx">1.9.4</span></lx><lx data-l="en">Download <span class="verx">1.9.4</span></lx><lx data-l="ru">Скачать <span class="verx">1.9.4</span></lx></a><a class="btn ghost" href="#video"><lx data-l="uk">Дивитися відео</lx><lx data-l="en">Watch the videos</lx><lx data-l="ru">Смотреть видео</lx></a></div>
+<div class="taglines"><span class="tagline"><lx data-l="uk">Revit 2023–2027</lx><lx data-l="en">Revit 2023–2027</lx><lx data-l="ru">Revit 2023–2027</lx></span><span class="tagline"><lx data-l="uk">Безкоштовно</lx><lx data-l="en">Free</lx><lx data-l="ru">Бесплатно</lx></span><span class="tagline"><lx data-l="uk">З версії 1.3.0</lx><lx data-l="en">Since version 1.3.0</lx><lx data-l="ru">С версии 1.3.0</lx></span></div></div>
+<div class="viewer"><svg class="art" viewBox="44 174 1192 412" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g stroke="var(--d-ink)" stroke-width="1.8" fill="var(--d-fill)"><rect x="60" y="190" width="30" height="380" fill="var(--d-soft)"></rect><rect x="1190" y="190" width="30" height="380" fill="var(--d-soft)"></rect><g transform="translate(236.66666666666669 380)"><rect x="-55" y="-22" width="110" height="44" fill="var(--d-fill)" stroke="var(--d-ink)"></rect><path d="M-49 -11H49M-49 0H49M-49 11H49" stroke-width="1"></path></g><g transform="translate(438.33333333333337 380)"><rect x="-55" y="-22" width="110" height="44" fill="var(--d-fill)" stroke="var(--d-ink)"></rect><path d="M-49 -11H49M-49 0H49M-49 11H49" stroke-width="1"></path></g><g transform="translate(640 380)"><rect x="-55" y="-22" width="110" height="44" fill="var(--d-fill)" stroke="var(--d-ink)"></rect><path d="M-49 -11H49M-49 0H49M-49 11H49" stroke-width="1"></path></g><g transform="translate(841.6666666666667 380)"><rect x="-55" y="-22" width="110" height="44" fill="var(--d-fill)" stroke="var(--d-ink)"></rect><path d="M-49 -11H49M-49 0H49M-49 11H49" stroke-width="1"></path></g><g transform="translate(1043.3333333333335 380)"><rect x="-55" y="-22" width="110" height="44" fill="var(--d-fill)" stroke="var(--d-ink)"></rect><path d="M-49 -11H49M-49 0H49M-49 11H49" stroke-width="1"></path></g></g><g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M90 450H181.7M90 442v16M181.7 442v16"></path></g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M291.7 450H383.3M291.7 442v16M383.3 442v16"></path></g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M493.3 450H585M493.3 442v16M585 442v16"></path></g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M695 450H786.7M695 442v16M786.7 442v16"></path></g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M896.7 450H988.3M896.7 442v16M988.3 442v16"></path></g><g stroke="var(--air)" stroke-width="1.8" fill="none" opacity="1" style=""><path d="M1098.3 450H1190M1098.3 442v16M1190 442v16"></path></g></g></svg></div></div></div>
+<section class="first"><div class="wrap"><div class="title"><h2><lx data-l="uk">Чим зручний</lx><lx data-l="en">Why it’s handy</lx><lx data-l="ru">Чем удобен</lx></h2></div><div class="strip">
+<div class="feat reveal"><i>01</i><b><lx data-l="uk">Два способи</lx><lx data-l="en">Two ways</lx><lx data-l="ru">Два способа</lx></b><span><lx data-l="uk">Рівні проміжки між краями або рівні кроки між осями.</lx><lx data-l="en">Equal gaps between the edges, or equal steps between the centres.</lx><lx data-l="ru">Равные промежутки между краями или равные шаги между осями.</lx></span></div>
+<div class="feat reveal"><i>02</i><b><lx data-l="uk">По горизонталі й вертикалі</lx><lx data-l="en">Across and down</lx><lx data-l="ru">По горизонтали и вертикали</lx></b><span><lx data-l="uk">Чотири кнопки на всі випадки.</lx><lx data-l="en">Four buttons cover it all.</lx><lx data-l="ru">Четыре кнопки на все случаи.</lx></span></div>
+<div class="feat reveal"><i>03</i><b><lx data-l="uk">Будь-яка межа</lx><lx data-l="en">Any border</lx><lx data-l="ru">Любая граница</lx></b><span><lx data-l="uk">Грань стіни, вісь, лінія креслення, навіть стіна зв’язаної моделі.</lx><lx data-l="en">A wall face, a grid, a drawing line, even a wall of a linked model.</lx><lx data-l="ru">Грань стены, ось, линия чертежа, даже стена связанной модели.</lx></span></div>
+<div class="feat reveal"><i>04</i><b><lx data-l="uk">Shift, Ctrl, Alt</lx><lx data-l="en">Shift, Ctrl, Alt</lx><lx data-l="ru">Shift, Ctrl, Alt</lx></b><span><lx data-l="uk">Shift ставить розміри, Ctrl вирівнює в лінію, Alt дає вільні точки для підкладки PDF.</lx><lx data-l="en">Shift adds dimensions, Ctrl lines things up, Alt gives free points for a PDF underlay.</lx><lx data-l="ru">Shift ставит размеры, Ctrl выравнивает в линию, Alt даёт свободные точки для подложки PDF.</lx></span></div>
+<div class="feat reveal"><i>05</i><b><lx data-l="uk">З’єднане їде разом</lx><lx data-l="en">Connected moves along</lx><lx data-l="ru">Соединённое едет вместе</lx></b><span><lx data-l="uk">Бокс переїжджає разом зі своїм дифузором.</lx><lx data-l="en">A plenum box moves together with its diffuser.</lx><lx data-l="ru">Бокс переезжает вместе со своим диффузором.</lx></span></div>
+<div class="feat reveal"><i>06</i><b><lx data-l="uk">Одне скасування</lx><lx data-l="en">One undo</lx><lx data-l="ru">Одна отмена</lx></b><span><lx data-l="uk">Не сподобалося — один Ctrl+Z, і все на місці.</lx><lx data-l="en">Did not like it? One Ctrl+Z puts everything back.</lx><lx data-l="ru">Не понравилось — один Ctrl+Z, и всё на месте.</lx></span></div>
+</div></div></section>
+<section id="video"><div class="wrap"><div class="title"><h2><lx data-l="uk">Як це виглядає</lx><lx data-l="en">See it at work</lx><lx data-l="ru">Как это выглядит</lx></h2><p><lx data-l="uk">Ролики короткі, у кожному щось одне. Це анімації, а не запис екрана Revit.</lx><lx data-l="en">Short clips, one thing each. They are animations, not Revit screen recordings.</lx><lx data-l="ru">Ролики короткие, в каждом что-то одно. Это анимации, а не запись экрана Revit.</lx></p></div><div class="player" id="player" data-group="dist"><div class="list"></div><div class="screen"><video controls preload="none" playsinline></video></div></div></div></section>
+<section><div class="wrap"><div class="title"><h2><lx data-l="uk">Інші плагіни</lx><lx data-l="en">Other plugins</lx><lx data-l="ru">Другие плагины</lx></h2></div><div class="chips">
+<a class="chip" href="quickflexconnect.html"><img class="ico ico-d" src="img/icons/QuickFlexConnect-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/QuickFlexConnect-Light.png" alt="" width="18" height="18">Quick Flex Connect</a>
+<a class="chip" href="flextail.html"><img class="ico ico-d" src="img/icons/FlexTail-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/FlexTail-Light.png" alt="" width="18" height="18">Flex Tail</a>
+<a class="chip" href="airpoint.html"><img class="ico ico-d" src="img/icons/AirPoint-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/AirPoint-Light.png" alt="" width="18" height="18">Conditional Air Terminal</a>
+<a class="chip" href="mep-parameter-sync.html"><img class="ico ico-d" src="img/icons/Sync-Recalc-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/Sync-Recalc-Light.png" alt="" width="18" height="18">System Marks</a>
+<a class="chip" href="system-colors.html"><img class="ico ico-d" src="img/icons/ColorFilters-Dark.png" alt="" width="18" height="18"><img class="ico ico-l" src="img/icons/ColorFilters-Light.png" alt="" width="18" height="18">System Colors</a>
+</div></div></section>
 
-<section id="what">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="what.eyebrow"></p>
-    <h2 data-i18n="what.title"></h2>
-    <p class="lead" data-i18n="what.lead"></p>
-    <div class="cmd">
-      <div>
-        <h3 data-i18n="dist.name"></h3>
-        <p data-i18n="dist.p" style="color:var(--muted);margin:0"></p>
-        <ul>
-          <li data-i18n="dist.l1"></li><li data-i18n="dist.l2"></li><li data-i18n="dist.l3"></li><li data-i18n="dist.l4"></li>
-        </ul>
-        <div class="btns"><span data-i18n="man.pdf"></span><span class="pdfs" data-pdf="Distribute"></span></div>
-      </div>
-      <div class="demo-box"><div class="scene-host" data-scene="dhg"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="try">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="rb.eyebrow"></p>
-    <h2 data-i18n="rb.title"></h2>
-    <p class="lead" data-i18n="rb.lead"></p>
-    <div id="revit-mount" data-start="dhg"></div>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="feat.eyebrow"></p>
-    <h2 data-i18n="feat.title"></h2>
-    <p class="lead" data-i18n="feat.lead"></p>
-    <div class="grid3" data-feat="f3 f5 f6"></div>
-  </div>
-</section>
-
-<section id="videos">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="vid.eyebrow"></p>
-    <h2 data-i18n="vid.title"></h2>
-    <p class="lead" data-i18n="vid.lead"></p>
-    <div class="vids" id="vids" data-groups="dist"></div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="more.eyebrow"></p>
-    <h2 data-i18n="more.title"></h2>
-    <div class="plugs" data-plugs data-exclude="dist"></div>
-  </div>
-</section>
 </main>
-
 <footer id="siteFoot"></footer>
-
-<script>
-window.HVAC_PAGE = { key: "dist", title: "dist.name", T: {
-  "uk": {
-    "pg.eyebrow": "Revit · Плагін · Distribute",
-    "pg.title": "Рівномірний розподіл елементів — <em>два кліки по межах</em>",
-    "pg.sub": "Інструмент розподіляє вибрані елементи по горизонталі й по вертикалі у двох режимах: рівні проміжки між двома межами та краями елементів, або рівні відстані між заданими межами й осями елементів.",
-    "what.eyebrow": "Як це працює",
-    "what.title": "Виділіть елементи й вкажіть дві межі",
-    "what.lead": "Проміжки між краями або кроки між осями стають рівними. Усе — одним кроком скасування.",
-    "dist.l1": "Чотири кнопки: горизонтальні й вертикальні проміжки, горизонтальні й вертикальні осі.",
-    "dist.l2": "Межі вибираються наведенням, як конектори: грань, лінія креслення, стіна зв’язаної моделі чи вісь.",
-    "dist.l3": "Shift — ставить розміри між елементами; Ctrl — вирівнює їх в одну лінію; Alt — вільні точки (підкладка PDF).",
-    "dist.l4": "З’єднані елементи (бокс із дифузором) рухаються як один; усе — одним кроком скасування."
-  },
-  "en": {
-    "pg.eyebrow": "Revit · Plugin · Distribute",
-    "pg.title": "Spread elements evenly: <em>two clicks on the borders</em>",
-    "pg.sub": "Distributes the selected elements horizontally and vertically in two modes: equal gaps between two borders and the element edges, or equal steps between the chosen borders and the element centers.",
-    "what.eyebrow": "How it works",
-    "what.title": "Select the elements and pick two borders",
-    "what.lead": "The gaps between edges or the steps between centers become equal. Everything is one undo step.",
-    "dist.l1": "Four buttons: horizontal and vertical gaps, horizontal and vertical centers.",
-    "dist.l2": "Borders are picked by hovering, like connectors: a face, a drawing line, a linked-model wall or a grid.",
-    "dist.l3": "Shift places dimensions between the elements; Ctrl aligns them in one line; Alt picks free points (a PDF underlay).",
-    "dist.l4": "Joined elements (a box with its diffuser) move as one; everything is one undo step."
-  },
-  "ru": {
-    "pg.eyebrow": "Revit · Плагин · Distribute",
-    "pg.title": "Равномерное распределение элементов — <em>два клика по границам</em>",
-    "pg.sub": "Распределяет выбранные элементы по горизонтали и вертикали в двух режимах: равные промежутки между двумя границами и краями элементов, либо равные шаги между заданными границами и осями элементов.",
-    "what.eyebrow": "Как это работает",
-    "what.title": "Выделите элементы и укажите две границы",
-    "what.lead": "Зазоры между краями или шаги между осями становятся равными. Всё — одним шагом отмены.",
-    "dist.l1": "Четыре кнопки: горизонтальные и вертикальные зазоры, горизонтальные и вертикальные оси.",
-    "dist.l2": "Границы выбираются наведением, как коннекторы: грань, линия чертежа, стена связанной модели или ось.",
-    "dist.l3": "Shift — ставит размеры между элементами; Ctrl — выравнивает их в одну линию; Alt — свободные точки (подложка PDF).",
-    "dist.l4": "Соединённые элементы (бокс с диффузором) двигаются как один; всё — одним шагом отмены."
-  }
-} };
-</script>
 <script src="site.js"></script>
-<script src="ribbon-data.js"></script>
-<script src="scenes.js"></script>
-<script src="plugin.js"></script>
 <script src="video/list.js"></script>
 <script src="videos.js"></script>
-<script src="ribbon.js"></script>
 </body>
 </html>

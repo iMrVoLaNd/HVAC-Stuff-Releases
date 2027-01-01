@@ -4,69 +4,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0}</style>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#DDEEFA">
+<meta name="theme-color" content="#14171C">
 <title>Разбор имён систем</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: same look as the HVAC Stuff site (theme Aero): light-blue bar with an amber line, hero, alternating sections, side dots. */
+/* Layout: sticky bar, hero, alternating sections, side dots. Colours are the three themes of the HVAC Stuff site. */
+:root, :root[data-palette="graphite"] {
+  --bg: #14171C; --surface: #1D222A; --sand: #181C22; --line: #2D343F; --ink: #D8DDE5; --muted: #98A2B1;
+  --amber: #F0A840; --sky: #5CC8D8; --sky-soft: #1F3C47; --amber-ink: #F6C778; --amber-soft: #3A2E12;
+  --ok: #5CC796; --ok-soft: #153327; --warn: #F2B65A; --warn-soft: #3B2C10; --bad: #F28C82; --bad-soft: #3D1F1C;
+  --navy: #0F1216; --navy-2: #2B3440; --on-navy: #E9EDF3;
+  --nav-bg: #14171C; --nav-ink: #E9EDF3; --nav-muted: #98A2B1; --nav-line: #2D343F; --nav-hover: rgba(128,128,128,.12);
+  --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(92,200,216,.16), transparent 60%), #14171C;
+  --hero-ink: #E9EDF3; --hero-sub: #98A2B1; --chip-line: #2D343F; --chip-ink: #D8DDE5; --hero-em: #F0A840;
+  --card-bg: #1D222A;
+  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 12px 32px -14px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+:root[data-palette="night"] {
+  --bg: #0F1625; --surface: #172238; --sand: #121B2D; --line: #25344F; --ink: #D3DCEC; --muted: #8D9CBA;
+  --amber: #F5A623; --sky: #4CC3F0; --sky-soft: #14344A; --amber-ink: #F6C778; --amber-soft: #3A2E12;
+  --ok: #5CC796; --ok-soft: #153327; --warn: #F2B65A; --warn-soft: #3B2C10; --bad: #F28C82; --bad-soft: #3D1F1C;
+  --navy: #0F1216; --navy-2: #2B3440; --on-navy: #E9EDF3;
+  --nav-bg: #0F1625; --nav-ink: #E8EEF9; --nav-muted: #8D9CBA; --nav-line: #25344F; --nav-hover: rgba(128,128,128,.12);
+  --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(76,195,240,.18), transparent 60%), #0F1625;
+  --hero-ink: #E8EEF9; --hero-sub: #8D9CBA; --chip-line: #25344F; --chip-ink: #D3DCEC; --hero-em: #F5A623;
+  --card-bg: #172238;
+  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 12px 32px -14px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+:root[data-palette="mist"] {
+  --bg: #DFDDD6; --surface: #E9E7E1; --sand: #D8D6CE; --line: #C6C2B7; --ink: #2B3038; --muted: #585F6B;
+  --amber: #B96D08; --sky: #1D7390; --sky-soft: #C9DCE0; --amber-ink: #6B4300; --amber-soft: #EFDFBC;
+  --ok: #17603F; --ok-soft: #C9E0D2; --warn: #7E4A00; --warn-soft: #EFDDB4; --bad: #95281F; --bad-soft: #EBCBC6;
+  --navy: #2B3038; --navy-2: #3B424D; --on-navy: #E9EDF3;
+  --nav-bg: #DFDDD6; --nav-ink: #1B2028; --nav-muted: #585F6B; --nav-line: #C6C2B7; --nav-hover: rgba(128,128,128,.12);
+  --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(29,115,144,.14), transparent 60%), #DFDDD6;
+  --hero-ink: #1B2028; --hero-sub: #585F6B; --chip-line: #C6C2B7; --chip-ink: #2B3038; --hero-em: #B96D08;
+  --card-bg: #E9E7E1;
+  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 12px 32px -14px rgba(0,0,0,.25);
+  color-scheme: light;
+}
 :root {
-  --bg: #F6F9FC;
-  --surface: #ffffff;
-  --sand: #E9F3FB;
-  --line: #D0DEED;
-  --ink: #0D1830;
-  --muted: #5A6882;
-  --amber: #F5A623;
-  --amber-ink: #6B4300;
-  --amber-soft: #FFF1D6;
-  --sky: #38B6F0;
-  --sky-soft: #DCEFFC;
-  --ok: #1F7A52;
-  --ok-soft: #DDF1E6;
-  --warn: #9A5B00;
-  --warn-soft: #FCEBC9;
-  --bad: #A8322A;
-  --bad-soft: #F8DDDA;
-  --navy: #14213D;
-  --navy-2: #1c2d52;
-  --on-navy: #F8FBFE;
-  --nav-bg: #DDEEFA; --nav-ink: #0D1830; --nav-muted: #3A4660; --nav-line: #B9D0E6; --nav-hover: rgba(13,24,48,.07);
-  --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(56,182,240,.30), transparent 60%), linear-gradient(135deg, #D3EAFB, #FFF3DB);
-  --hero-ink: #0D1830; --hero-sub: #3A4660; --chip-line: #B9D0E6; --chip-ink: #0D1830; --hero-em: #C77A00;
-  --card-bg: linear-gradient(180deg, #ffffff, #F1F8FE);
-  --shadow: 0 1px 2px rgba(13,24,48,.06), 0 12px 32px -12px rgba(13,24,48,.18);
   --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --mono: Consolas, "Cascadia Mono", "SF Mono", Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #080F20; --surface: #101B35; --sand: #0E1930; --line: #223360; --ink: #E8EEFB; --muted: #8F9EC0;
-    --amber: #FFB93D; --sky: #4CC9FF;
-    --amber-ink: #F6C778; --amber-soft: #3A2E12; --sky-soft: #14344A;
-    --ok: #5CC796; --ok-soft: #153327; --warn: #F2B65A; --warn-soft: #3B2C10; --bad: #F28C82; --bad-soft: #3D1F1C;
-    --navy: #0B1530;
-    --nav-bg: #0B1530; --nav-ink: #fff; --nav-muted: #c9d3e6; --nav-line: #2A3F73; --nav-hover: rgba(255,255,255,.07);
-    --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(76,201,255,.22), transparent 60%), linear-gradient(180deg, #0B1530, #0A1226);
-    --hero-ink: #fff; --hero-sub: #c9d3e6; --chip-line: #2A3F73; --chip-ink: #c9d3e6; --hero-em: #FFB93D;
-    --card-bg: linear-gradient(180deg, #14213f, #101B35);
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #080F20; --surface: #101B35; --sand: #0E1930; --line: #223360; --ink: #E8EEFB; --muted: #8F9EC0;
-  --amber: #FFB93D; --sky: #4CC9FF;
-  --amber-ink: #F6C778; --amber-soft: #3A2E12; --sky-soft: #14344A;
-  --ok: #5CC796; --ok-soft: #153327; --warn: #F2B65A; --warn-soft: #3B2C10; --bad: #F28C82; --bad-soft: #3D1F1C;
-  --navy: #0B1530;
-  --nav-bg: #0B1530; --nav-ink: #fff; --nav-muted: #c9d3e6; --nav-line: #2A3F73; --nav-hover: rgba(255,255,255,.07);
-  --hero-bg: radial-gradient(900px 420px at 85% 10%, rgba(76,201,255,.22), transparent 60%), linear-gradient(180deg, #0B1530, #0A1226);
-  --hero-ink: #fff; --hero-sub: #c9d3e6; --chip-line: #2A3F73; --chip-ink: #c9d3e6; --hero-em: #FFB93D;
-  --card-bg: linear-gradient(180deg, #14213f, #101B35);
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
-  color-scheme: dark;
-}
-:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
@@ -303,16 +285,14 @@ footer a { color: var(--nav-ink); }
 .lang button { background: none; border: 0; color: var(--nav-muted); padding: 5px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .lang button:hover { color: var(--nav-ink); }
 .lang button[aria-pressed="true"] { background: var(--amber); color: #14213D; }
-.lang button:focus-visible, .themebtn:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
-.themebtn { flex: none; width: 36px; height: 30px; border: 1.5px solid var(--nav-line); border-radius: 10px; background: none; color: var(--nav-muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
-.themebtn:hover { color: var(--nav-ink); border-color: var(--amber); }
-.themebtn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.themebtn .sun { display: none; }
-.themebtn[data-eff="dark"] .sun { display: block; }
-.themebtn[data-eff="dark"] .moon { display: none; }
+.lang button:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
 .links { min-width: 0; }
 .role.use, .role.skip, .role.unk { display: inline-block; }
 @media (max-width: 760px) { .lang button { padding: 5px 7px; } }
+/* theme swatches in the bar */
+.themes { display: flex; gap: 6px; }
+.themes .swatch { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px rgba(128,128,128,.5); }
+.themes .swatch[aria-pressed="true"] { outline: 2px solid var(--amber); outline-offset: 1px; }
 </style>
 
 <div class="progress" id="progress"></div>
@@ -325,7 +305,6 @@ footer a { color: var(--nav-ink); }
     <nav class="links" id="links" data-i18n-aria="nav.sections">
       <a href="#how" data-i18n="nav.how"></a>
       <a href="#try" data-i18n="nav.try"></a>
-      <a href="#owner" data-i18n="nav.examples"></a>
       <a href="#groups-sec" data-i18n="nav.kinds"></a>
       <a href="#sortkey" data-i18n="nav.sort"></a>
       <a href="#catalog" data-i18n="nav.types"></a>
@@ -336,10 +315,7 @@ footer a { color: var(--nav-ink); }
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
       <button type="button" data-lang="ru" aria-pressed="false">RU</button>
     </div>
-    <button type="button" class="themebtn" id="themeBtn" data-i18n-aria="nav.theme">
-      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+    <div class="themes" role="group" id="themes"><button type="button" class="swatch" data-theme-name="graphite" style="--a:#1D222A;--b:#F0A840"></button><button type="button" class="swatch" data-theme-name="night" style="--a:#172238;--b:#F5A623"></button><button type="button" class="swatch" data-theme-name="mist" style="--a:#E9E7E1;--b:#B96D08"></button></div>
   </div>
 </header>
 
@@ -349,7 +325,7 @@ footer a { color: var(--nav-ink); }
   <div class="wrap">
     <div class="grid">
       <div>
-        <p class="eyebrow">MEP Parameters · HVAC Stuff</p>
+        <p class="eyebrow">System Marks · HVAC Stuff</p>
         <h1 data-i18n-html="hero.h1"></h1>
         <p class="sub" data-i18n="hero.sub"></p>
         <div class="cta">
@@ -420,20 +396,13 @@ footer a { color: var(--nav-ink); }
   </div>
 </div></section>
 
-<section id="owner" class="band" data-nav="nav.examples"><div class="wrap">
-  <h2 data-i18n="owner.title"></h2>
-  <p class="lead" data-i18n="owner.lead"></p>
-  <div id="ownerScore"></div>
-  <div class="scroll"><table id="ownerTable"></table></div>
-</div></section>
-
-<section id="groups-sec" class="band alt" data-nav="nav.kinds"><div class="wrap">
+<section id="groups-sec" class="band" data-nav="nav.kinds"><div class="wrap">
   <h2 data-i18n="groups.title"></h2>
   <p class="lead" data-i18n="groups.lead"></p>
   <div id="groups"></div>
 </div></section>
 
-<section id="sortkey" class="band" data-nav="nav.sort"><div class="wrap">
+<section id="sortkey" class="band alt" data-nav="nav.sort"><div class="wrap">
   <h2 data-i18n="sk.title"></h2>
   <p class="lead" data-i18n="sk.lead"></p>
   <ul class="tight">
@@ -470,7 +439,6 @@ footer a { color: var(--nav-ink); }
 
 <section id="equip" class="band alt" data-nav="nav.equip"><div class="wrap">
   <h2 data-i18n="eq.title"></h2>
-  <span class="badge" data-i18n="eq.badge"></span>
   <p class="lead" data-i18n="eq.lead"></p>
 
   <ol class="rules">
@@ -525,7 +493,6 @@ L('nav.theme', 'Сменить тему', 'Змінити тему', 'Switch the
 L('nav.home', 'Начало', 'Початок', 'Start');
 L('nav.how', 'Как это работает', 'Як це працює', 'How it works');
 L('nav.try', 'Проверить имя', 'Перевірити ім’я', 'Try a name');
-L('nav.examples', 'Примеры', 'Приклади', 'Examples');
 L('nav.kinds', 'По видам', 'За видами', 'By kind');
 L('nav.sort', 'Группы и сортировка', 'Групи й сортування', 'Groups and sorting');
 L('nav.types', 'Все типы', 'Усі типи', 'All types');
@@ -653,8 +620,6 @@ L('st.loose.n',
   'The result is written, this is not a problem: the icon does not ask for attention. The report and the log will have a notice. The standard form: “{0}”.');
 
 // examples
-L('owner.title', 'Ваши примеры из описания', 'Ваші приклади з опису', 'Your examples from the description');
-L('owner.lead', 'Все варианты, которые вы привели, прогнаны через алгоритм.', 'Усі варіанти, які ви навели, прогнано через алгоритм.', 'All the variants you gave were run through the algorithm.');
 L('score', 'Совпало {0} из {1}', 'Збіглося {0} з {1}', 'Matched {0} of {1}');
 L('th.type', 'Тип', 'Тип', 'Type');
 L('th.name', 'Имя системы', 'Ім’я системи', 'System name');
@@ -702,7 +667,6 @@ L('any', 'любое', 'будь-яке', 'any');
 
 // equipment text
 L('eq.title', 'Оборудование', 'Обладнання', 'Equipment');
-L('eq.badge', 'Описание логики. В плагине правила для оборудования пока не включены', 'Опис логіки. У плагіні правила для обладнання поки не ввімкнено', 'A description of the logic. The plug-in does not have the rules for equipment yet');
 L('eq.lead',
   'К одному оборудованию в Revit подключают сразу несколько систем, поэтому у него в имени системы список через запятую, например «ПК-1, РК-1». По набору подключённых систем надо понять, что это за оборудование, и собрать одно имя для спецификации.',
   'До одного обладнання в Revit підключають одразу кілька систем, тому в нього в імені системи список через кому, наприклад «ПК-1, РК-1». За набором підключених систем треба зрозуміти, що це за обладнання, і зібрати одне ім’я для специфікації.',
@@ -776,9 +740,9 @@ L('eq.reset', 'Сбросить выбор', 'Скинути вибір', 'Reset
 L('eq.conf.n', 'Результаты разные: оборудование получает все имена через запятую, как есть.', 'Результати різні: обладнання отримує всі імена через кому, як є.', 'The results differ: the equipment gets all the names, comma-separated, as they are.');
 L('eq.bad.n', 'Оборудование получает имена систем как есть.', 'Обладнання отримує імена систем як є.', 'The equipment gets the system names as they are.');
 L('foot',
-  'HVAC Stuff · MEP Parameters. Примеры считаются в браузере по тому же алгоритму, что в плагине. Для воздуховодов и труб он уже работает в плагине, для оборудования пока описан только здесь.',
-  'HVAC Stuff · MEP Parameters. Приклади рахуються в браузері за тим самим алгоритмом, що й у плагіні. Для повітропроводів і труб він уже працює в плагіні, для обладнання поки описаний лише тут.',
-  'HVAC Stuff · MEP Parameters. The examples are calculated in the browser by the same algorithm as in the plug-in. For ducts and pipes it already works in the plug-in; for equipment it is only described here so far.');
+  'HVAC Stuff · System Marks. Примеры считаются в браузере по тому же алгоритму, что в плагине.',
+  'HVAC Stuff · System Marks. Приклади рахуються в браузері за тим самим алгоритмом, що й у плагіні.',
+  'HVAC Stuff · System Marks. The examples are calculated in the browser by the same algorithm as in the plug-in.');
 
 // ===== language, theme, link parameters =====
 const params = new URLSearchParams(location.search);
@@ -786,8 +750,7 @@ function pickLang() {
   const q = (params.get('lang') || '').slice(0, 2).toLowerCase();
   if (T[q]) return q;
   try { const s = localStorage.getItem('hvac-lang'); if (s && T[s]) return s; } catch (e) { /* storage may be unavailable */ }
-  const n = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  return T[n] ? n : 'en';
+  return 'uk';
 }
 let lang = pickLang();
 function t(key, ...args) {
@@ -801,21 +764,26 @@ function applyStatic(root) {
   root.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
 }
 
-function effectiveTheme() {
-  const f = document.documentElement.getAttribute('data-theme');
-  if (f) return f;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const THEMES = { graphite: ['Графит', 'Графіт', 'Graphite'], night: ['Ночной чертёж', 'Нічне креслення', 'Night drawing'], mist: ['Тёплый туман', 'Теплий туман', 'Warm mist'] };
+function paintThemes() {
+  const now = document.documentElement.getAttribute('data-palette') || 'graphite';
+  document.querySelectorAll('#themes button').forEach(b => {
+    const name = THEMES[b.dataset.themeName][{ ru: 0, uk: 1, en: 2 }[lang]];
+    b.title = name;
+    b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', b.dataset.themeName === now);
+  });
 }
-function paintThemeButton() { document.getElementById('themeBtn').dataset.eff = effectiveTheme(); }
 function setTheme(th) {
-  document.documentElement.setAttribute('data-theme', th);
+  document.documentElement.setAttribute('data-palette', th);
   try { localStorage.setItem('hvac-theme', th); } catch (e) { /* storage may be unavailable */ }
-  paintThemeButton();
+  paintThemes();
 }
-try { const saved = localStorage.getItem('hvac-theme'); if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved); } catch (e) { /* storage may be unavailable */ }
-document.getElementById('themeBtn').addEventListener('click', () => setTheme(effectiveTheme() === 'dark' ? 'light' : 'dark'));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeButton);
-paintThemeButton();
+try {
+  const saved = localStorage.getItem('hvac-theme');
+  document.documentElement.setAttribute('data-palette', THEMES[saved] ? saved : saved === 'light' ? 'mist' : 'graphite');
+} catch (e) { /* storage may be unavailable */ }
+document.querySelectorAll('#themes button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeName)));
 
 // ===== engine (mirrors the C# NameRule) =====
 const LOOK = { A:'А', a:'а', B:'В', C:'С', c:'с', E:'Е', e:'е', H:'Н', I:'І', i:'і', K:'К', k:'к', M:'М', O:'О', o:'о', P:'Р', p:'р', T:'Т', X:'Х', x:'х', Y:'У', y:'у' };
@@ -1006,34 +974,6 @@ sel.addEventListener('change', () => {
   refresh();
 });
 inp.addEventListener('input', refresh);
-
-// owner's examples
-const OWNER = [
-  ['ADSK_01_П_Приплив', ['П1','П1'], ['П12','П12'], ['П 1','П1'], ['П 12','П12'], ['П 1 2','П1'], ['П.1','П1'], ['П1а','П1а'], ['П12А','П12А'], ['П 1б','П1б'], ['П 1а 2','П1а'], ['П 1а2','П1а'], ['П-1','П-1'], ['П-12','П-12'], ['П-1а','П-1а'], ['П-12А','П-12А'], ['П1.1','П1'], ['П1.2','П1'], ['П12.3','П12'], ['П 1.3','П1'], ['П 12.4','П12'], ['П 1.4 2','П1'], ['П.1.1','П1']],
-  ['ADSK_03_ПВ_Приплив', ['ПВ1','ПВ1'], ['ПВ1 (п)','ПВ1'], ['ПВ11','ПВ11'], ['ПВ12А','ПВ12А'], ['ПВ-3','ПВ-3'], ['ПВ (п) 1','ПВ1'], ['ПВ (п) 12','ПВ12'], ['ПВ 1','ПВ1']],
-  ['ADSK_04_ПВ_Витяжка', ['ПВ1 (в)','ПВ1'], ['ПВ12 (в)','ПВ12'], ['ПВ (в) 2','ПВ2']],
-  ['ADSK_05_К_Подача_ПК', ['ПК1','К1'], ['ПК11','К11'], ['ПК12 1','К12'], ['ПК12а 1','К12а'], ['ПК-1 1','К-1'], ['ПК-1а 1','К-1а'], ['ПК3.1','К3'], ['ПК.3','К3']],
-  ['ADSK_14_ТХ_Технологія', ['ТХ3','ТХ3'], ['ТХ 3','ТХ3'], ['ТХ-2','ТХ-2'], ['TX1','ТХ1']],
-  ['ADSK_01_К_Кондиціонування_Х3', ['Х3.1','К1'], ['Х3.1.1','К1'], ['ХЗ.1','К1']],
-  ['ADSK_08_ТП_Теплопостачання_Т12', ['Т12.4','ТП4'], ['Т12.4.2','ТП4']],
-  ['ADSK_10_СО_Опалення_ЕК', ['ЕК3','СО3'], ['ЕК-3','СО-3'], ['ЕК 2.1','СО2']],
-  ['ADSK_15_К1_Каналізація побутова', ['К1','К1'], ['Бытовая 7','К1']],
-  ['ADSK_01_П_Приплив', ['П01','П01'], ['Ввод 5','Ввод 5'], ['П','П']]
-];
-function renderOwner() {
-  let rows = '', total = 0, good = 0;
-  for (const [type, ...cases] of OWNER) {
-    const rule = byType[type];
-    for (const [name, want] of cases) {
-      const got = parse(name, rule).result;
-      const ok = got === want;
-      total++; if (ok) good++;
-      rows += '<tr><td><span class="pill">' + esc(rule.accept[0]) + (rule.g === 'sewer' ? '' : ' → ' + esc(rule.out)) + '</span></td><td class="m">' + esc(name) + '</td><td class="m">' + esc(want) + '</td><td class="m">' + esc(got ?? '—') + '</td><td class="' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '✗') + '</td></tr>';
-    }
-  }
-  document.getElementById('ownerScore').innerHTML = '<span class="score' + (good === total ? '' : ' bad') + '">' + t('score', good, total) + '</span>';
-  document.getElementById('ownerTable').innerHTML = '<thead><tr><th>' + t('th.type') + '</th><th>' + t('th.name') + '</th><th>' + t('th.expect') + '</th><th>' + t('th.got') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody>';
-}
 
 function renderGroups() {
   let h = '';
@@ -1443,7 +1383,7 @@ function renderAll() {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   fillTypeSelect(sel);
   eqRowsEl.querySelectorAll('select').forEach(fillTypeSelect);
-  refresh(); renderOwner(); renderGroups(); renderSort(); renderCatalog(); renderEqPresets(); eqRefresh(); renderEqExamples(); renderDots();
+  refresh(); renderGroups(); renderSort(); renderCatalog(); renderEqPresets(); eqRefresh(); renderEqExamples(); renderDots();
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
   lang = b.dataset.lang;
